@@ -1,0 +1,237 @@
+diff --git a/model/attention/kv_cache_manager.py b/model/attention/kv_cache_manager.py
+index 33ac248..a583200 100644
+--- a/model/attention/kv_cache_manager.py
++++ b/model/attention/kv_cache_manager.py
+@@ -1,4 +1,5 @@
+ import math
++import time
+ import torch
+ from typing import Optional, Tuple
+ 
+@@ -216,6 +217,8 @@ class ContextManager:
+         if self.async_global_stream and GLOBAL_STREAM is None:
+             GLOBAL_STREAM = torch.cuda.Stream()
+ 
++        self.last_retrieval_profile = None
++        self.retrieval_profile_history = []
+         self.reset_retrieval()
+ 
+     def _remove_lru_blocks(self, u, num_remove: Optional[int] = None, ignore_blocks = None):
+@@ -346,16 +349,53 @@ class ContextManager:
+         return [init_k, retrieved_k] and the respective v
+         """
+ 
++        retrieval_wall_start = time.perf_counter()
++        selection_wall_start = time.perf_counter()
+         if query is not None:  # retrieve based on the attention score between query and context's representative keys
+             block_topk = self._calc_block_topk(query)
+             self.set_retrieved_block_indices(block_topk)
++        selection_wall_end = time.perf_counter()
+ 
+         assert len(self.retrieved_block_indices) == self.num_units
+ 
+         global_h_k = self.global_buffer[0]
+         global_h_v = self.global_buffer[1]
+ 
++        bytes_per_elem = global_h_k.element_size()
++        bytes_per_block_per_layer = 2 * self.unit_size_kv * self.block_size * self.dim_head * bytes_per_elem
++        profile = {
++            "selection_wall_s": selection_wall_end - selection_wall_start,
++            "query_tokens": int(query.size(-2)) if query is not None else 0,
++            "num_units": int(self.num_units),
++            "num_global_block": int(self.num_global_block),
++            "requested_blocks_per_unit": [int(len(x)) for x in self.retrieved_block_indices],
++            "requested_blocks_total": int(sum(len(x) for x in self.retrieved_block_indices)),
++            "requested_kv_tokens_per_unit": [int(len(x) * self.block_size) for x in self.retrieved_block_indices],
++            "requested_kv_tokens_total": int(sum(len(x) for x in self.retrieved_block_indices) * self.block_size),
++            "block_size": int(self.block_size),
++            "topk": int(self.topk),
++            "chunk_size": int(self.chunk_size),
++            "n_init": int(self.n_init),
++            "n_local": int(self.n_local),
++            "init_exc": bool(self.init_exc),
++            "init_tokens": int(self.init_k.size(-2)),
++            "local_tokens": int(self.local_k.size(-2)) if hasattr(self, "local_k") else 0,
++            "global_remainder_tokens": int(self.global_remainder[0].size(-2)) if hasattr(self, "global_remainder") else 0,
++            "global_buffer_capacity_tokens": int(self.global_buffer.size(-2)),
++            "cached_blocks_per_unit_before": [int(len(x)) for x in self.cached_blocks],
++            "cached_blocks_total_before": int(sum(len(x) for x in self.cached_blocks)),
++            "bytes_per_block_per_layer": int(bytes_per_block_per_layer),
++            "bytes_per_token_per_layer": int(2 * self.unit_size_kv * self.dim_head * bytes_per_elem),
++            "source": "cpu_global_blocks" if self.init_exc else "gpu_global_remainder",
++        }
++        cpu_loaded_blocks_per_unit = [0 for _ in range(self.num_units)]
++        cache_hit_blocks_per_unit = [0 for _ in range(self.num_units)]
++        actual_context_blocks_per_unit = [0 for _ in range(self.num_units)]
++        reload_start_event = torch.cuda.Event(enable_timing=True)
++        reload_end_event = torch.cuda.Event(enable_timing=True)
++        reload_wall_start = time.perf_counter()
+         with torch.cuda.stream(GLOBAL_STREAM):
++            reload_start_event.record()
+             if self.init_exc:  # init KV were loaded in global_h_k, context KV were offloaded in global_blocks
+                 # offload LRU blocks
+                 for u in range(self.num_units):
+@@ -384,7 +424,12 @@ class ContextManager:
+                         # load global_blocks[u][b_idx] onto GPU and make a copy to (global_h_k, global_h_v)
+                         st = init_ed + cnt * self.block_size
+                         ed = st + self.block_size
+-                        self.global_blocks[u][b_idx].load((global_h_k[u, :, st:ed, :], global_h_v[u, :, st:ed, :]))
++                        loaded_from_cpu, _ = self.global_blocks[u][b_idx].load((global_h_k[u, :, st:ed, :], global_h_v[u, :, st:ed, :]))
++                        if loaded_from_cpu:
++                            cpu_loaded_blocks_per_unit[u] += 1
++                        else:
++                            cache_hit_blocks_per_unit[u] += 1
++                        actual_context_blocks_per_unit[u] += 1
+ 
+             else:  # init KV and context are in self.global_remainder
+                 # load init KV
+@@ -406,15 +451,41 @@ class ContextManager:
+                         ed = st + self.block_size
+                         global_h_k[u, :, st:ed] = self.global_remainder[0][u, :, remainder_st:remainder_ed]
+                         global_h_v[u, :, st:ed] = self.global_remainder[1][u, :, remainder_st:remainder_ed]
++                        actual_context_blocks_per_unit[u] += 1
+ 
+             global_h_k = global_h_k[:, :, :ed, :]
+             global_h_v = global_h_v[:, :, :ed, :]
+             # assert global_h_k.size(-2) == global_h_v.size(-2) == self.n_init + block_num * self.block_size
++            reload_end_event.record()
+ 
+         if self.async_global_stream:
+             torch.cuda.current_stream().wait_stream(GLOBAL_STREAM)
++        reload_end_event.synchronize()
++        reload_wall_end = time.perf_counter()
+ 
+         assert global_h_k.size(-2) <= self.n_init + self.n_local
++        profile.update({
++            "actual_context_blocks_per_unit": [int(x) for x in actual_context_blocks_per_unit],
++            "actual_context_blocks_total": int(sum(actual_context_blocks_per_unit)),
++            "actual_context_kv_tokens_per_unit": [int(x * self.block_size) for x in actual_context_blocks_per_unit],
++            "actual_context_kv_tokens_total": int(sum(actual_context_blocks_per_unit) * self.block_size),
++            "cpu_loaded_blocks_per_unit": [int(x) for x in cpu_loaded_blocks_per_unit],
++            "cpu_loaded_blocks_total": int(sum(cpu_loaded_blocks_per_unit)),
++            "cpu_loaded_kv_tokens_per_unit": [int(x * self.block_size) for x in cpu_loaded_blocks_per_unit],
++            "cpu_loaded_kv_tokens_total": int(sum(cpu_loaded_blocks_per_unit) * self.block_size),
++            "cache_hit_blocks_per_unit": [int(x) for x in cache_hit_blocks_per_unit],
++            "cache_hit_blocks_total": int(sum(cache_hit_blocks_per_unit)),
++            "cached_blocks_per_unit_after": [int(len(x)) for x in self.cached_blocks],
++            "cached_blocks_total_after": int(sum(len(x) for x in self.cached_blocks)),
++            "retrieved_output_tokens": int(global_h_k.size(-2)),
++            "reload_wall_s": reload_wall_end - reload_wall_start,
++            "reload_cuda_ms": float(reload_start_event.elapsed_time(reload_end_event)),
++            "total_wall_s": time.perf_counter() - retrieval_wall_start,
++            "cpu_loaded_bytes_per_layer": int(sum(cpu_loaded_blocks_per_unit) * bytes_per_block_per_layer),
++            "retrieved_bytes_per_layer": int(sum(actual_context_blocks_per_unit) * bytes_per_block_per_layer),
++        })
++        self.last_retrieval_profile = profile
++        self.retrieval_profile_history.append(profile)
+         return global_h_k, global_h_v 
+ 
+     # Get the indices of the top-k vectors in self.block_k[u] that have the highest similarity with global_h_q[u].
+diff --git a/model/llava_onevision_rekv.py b/model/llava_onevision_rekv.py
+index 691b24e..47a081f 100644
+--- a/model/llava_onevision_rekv.py
++++ b/model/llava_onevision_rekv.py
+@@ -107,7 +107,7 @@ class LlavaOneVision_ReKV(LlavaOnevisionForConditionalGeneration, Abstract_ReKV)
+ 
+ 
+ def load_model(model_path='model_zoo/LLaVA/llava-onevision-qwen2-7b-ov-hf',
+-               n_init=None, n_local=None, topk=64, chunk_size=1):
++               n_init=None, n_local=None, topk=64, chunk_size=1, attn_implementation=None):
+     device = 'cuda'
+     n_frame_tokens = 196
+     processor = LlavaOnevisionProcessor.from_pretrained(model_path)
+@@ -125,10 +125,13 @@ def load_model(model_path='model_zoo/LLaVA/llava-onevision-qwen2-7b-ov-hf',
+         'exc_block_size': n_frame_tokens,
+         'pin_memory': True,
+     }
++    load_kwargs = {}
++    if attn_implementation:
++        load_kwargs["attn_implementation"] = attn_implementation
+     model = LlavaOneVision_ReKV.from_pretrained(
+-        model_path, 
++        model_path,
+         device_map="auto",
+-        low_cpu_mem_usage=True, 
++        low_cpu_mem_usage=True,
+         torch_dtype=torch.float16,
+         processor=processor,
+         n_frame_tokens=n_frame_tokens,
+@@ -136,6 +139,7 @@ def load_model(model_path='model_zoo/LLaVA/llava-onevision-qwen2-7b-ov-hf',
+         n_local=n_local,
+         topk=topk,
+         chunk_size=chunk_size,
++        **load_kwargs,
+     )
+     model.language_model = patch_hf(model.language_model, **inf_llm_config)
+     
+diff --git a/model/patch.py b/model/patch.py
+index 9131d44..c00ccfa 100644
+--- a/model/patch.py
++++ b/model/patch.py
+@@ -20,7 +20,9 @@ def huggingface_forward(forward):
+             self, hidden_states, hidden_states,
+             position_ids, use_cache, past_key_value,
+             self.q_proj, self.k_proj, self.v_proj, self.o_proj, 
+-            self.head_dim, self.num_heads, self.num_key_value_heads
++            getattr(self, "head_dim", self.config.hidden_size // self.config.num_attention_heads),
++            getattr(self, "num_heads", self.config.num_attention_heads),
++            getattr(self, "num_key_value_heads", self.config.num_key_value_heads),
+         )
+         if use_cache:
+             o, pkv = ret
+@@ -139,20 +141,32 @@ def patch_hf(
+     elif isinstance(model, MistralForCausalLM):
+         Attention = model.model.layers[0].self_attn.__class__
+         Model = model.model.__class__
+-    elif isinstance(model, Qwen2ForCausalLM) or isinstance(model, Qwen2Model):
++    elif isinstance(model, Qwen2ForCausalLM):
+         Attention = model.model.layers[0].self_attn.__class__
+         Model = model.model.__class__
++    elif isinstance(model, Qwen2Model):
++        Attention = model.layers[0].self_attn.__class__
++        Model = model.__class__
+     elif model.__class__.__name__ == "MiniCPMForCausalLM":
+         Attention = model.model.layers[0].self_attn.__class__
+         Model = model.model.__class__
+     else:
+         raise ValueError(f"Only supports llama, mistral and qwen2 models, not {model.__class__.__name__}.")
+ 
+-    hf_rope = model.model.layers[0].self_attn.rotary_emb 
++    base_model = model if isinstance(model, Qwen2Model) else model.model
++    if hasattr(base_model.layers[0].self_attn, "rotary_emb"):
++        hf_rope = base_model.layers[0].self_attn.rotary_emb
++    else:
++        hf_rope = base_model.rotary_emb
+     if isinstance(hf_rope, Qwen2RotaryEmbedding):
+-        base = hf_rope.base
++        rope_config = getattr(hf_rope, "config", None)
++        base = getattr(hf_rope, "base", None)
++        if base is None:
++            base = getattr(rope_config, "rope_theta", 10000.0)
+         distance_scale = 1.0
+-        dim = hf_rope.dim
++        dim = getattr(hf_rope, "dim", None)
++        if dim is None:
++            dim = getattr(rope_config, "head_dim", rope_config.hidden_size // rope_config.num_attention_heads)
+     else:
+         base = hf_rope.config.rope_theta
+         distance_scale = distance_scale if distance_scale is not None else 1.0
+@@ -163,7 +177,7 @@ def patch_hf(
+         base,
+         distance_scale
+     )
+-    model.model.position_bias = rope
++    base_model.position_bias = rope
+ 
+     def set_forward(m):
+         if isinstance(m, Attention):
+@@ -172,7 +186,7 @@ def patch_hf(
+ 
+     model.apply(set_forward)
+ 
+-    model.model._old_forward = model.model.forward
+-    model.model.forward = model_forward.__get__(model.model, Model)
++    base_model._old_forward = base_model.forward
++    base_model.forward = model_forward.__get__(base_model, Model)
+ 
+     return model

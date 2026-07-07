@@ -1,0 +1,32 @@
+ReKV contention benchmark report
+status: ok
+model_load_time_s: 6.522865600883961
+n_frame_tokens: 196
+
+Aggregate:
+{
+  "gpu_vit_external_mps_tuned|long|16|16": {
+    "actual_reloaded_kv_ratio": 0.25609756097560976,
+    "count": 15,
+    "decode_latency_s": 2.2345708958804607,
+    "itl_mean_s": 0.03317652721371916,
+    "itl_p95_s": 0.06706938557326794,
+    "itl_p99_s": 0.06775224568943182,
+    "post_first_decode_latency_s": 2.0901332064221303,
+    "pre_first_token_overhead_s": 0.00043537095189094543,
+    "prompt_prefill_first_token_latency_s": 0.03296277138094107,
+    "retrieval_cpu_loaded_bytes_sum_layers": 236027904,
+    "retrieval_latency_s": 0.1110237384835879,
+    "retrieval_reload_cuda_ms_sum_layers": 54.34117522239685,
+    "retrieval_reload_wall_s_sum_layers": 0.05604800544679165,
+    "total_response_latency_s": 2.2348964591821034,
+    "tpot_s": 0.033176717562256035,
+    "tps": 28.66075383504303,
+    "trigger_to_first_token_s": 0.1447632527599732,
+    "trigger_to_last_token_s": 2.2348964591821034,
+    "ttft_decode_s": 0.14443768945833046,
+    "ttft_request_s": 0.1447632527599732,
+    "vit_achieved_fps": 17.560353176702822,
+    "vit_forward_time_mean_s": 0.4369787583127618
+  }
+}

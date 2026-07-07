@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "attn_implementation": "sdpa",
+      "conditions": [
+        "gpu_vit_external_mps_tuned"
+      ],
+      "context_bucket": "long",
+      "context_frames": 82,
+      "encode_chunk_size": 16,
+      "evict_main_vision_after_encode": true,
+      "failure_error": "RuntimeError('external ViT worker failed during setup: {\\'error\\': \"RuntimeError(\\'Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS\\')\", \\'status\\': \\'error\\'}')",
+      "failure_stage": "measurement",
+      "force_decode_tokens": true,
+      "gpu": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "max_new_tokens": 64,
+      "model": "llava_ov_7b",
+      "mps_worker_active_thread_percentage": 50,
+      "require_exact_generated_tokens": true,
+      "require_main_vision_evicted": true,
+      "response_warmup_max_new_tokens": 1,
+      "response_warmup_repeats": 3,
+      "retrieved_ratio": 0.25,
+      "status": "failed",
+      "vit_batch_size": 16
+    }
+  ],
+  "status": "failed"
+}

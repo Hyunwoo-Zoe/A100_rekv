@@ -1,0 +1,32 @@
+ReKV contention benchmark report
+status: ok
+model_load_time_s: 6.556409578770399
+n_frame_tokens: 196
+
+Aggregate:
+{
+  "rekv_no_concurrent_vit|long|16|16": {
+    "actual_reloaded_kv_ratio": 0.25609756097560976,
+    "count": 15,
+    "decode_latency_s": 3.8474087114135425,
+    "itl_mean_s": 0.029042690664803576,
+    "itl_p95_s": 0.02962362753848235,
+    "itl_p99_s": 0.034053966775536536,
+    "post_first_decode_latency_s": 3.6884350248922906,
+    "pre_first_token_overhead_s": 0.0003983844071626663,
+    "prompt_prefill_first_token_latency_s": 0.03199497473736604,
+    "retrieval_cpu_loaded_bytes_sum_layers": 236027904,
+    "retrieval_latency_s": 0.12656913436949252,
+    "retrieval_reload_cuda_ms_sum_layers": 74.22272886435191,
+    "retrieval_reload_wall_s_sum_layers": 0.0758961911002795,
+    "total_response_latency_s": 3.8476185141752164,
+    "tpot_s": 0.029042795471592837,
+    "tps": 33.274692135086994,
+    "trigger_to_first_token_s": 0.15918348928292592,
+    "trigger_to_last_token_s": 3.8476185141752164,
+    "ttft_decode_s": 0.158973686521252,
+    "ttft_request_s": 0.15918348928292592,
+    "vit_achieved_fps": null,
+    "vit_forward_time_mean_s": null
+  }
+}

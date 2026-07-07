@@ -1,0 +1,14 @@
+{
+  "all_tokens_selected": true,
+  "base_root": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_token_sweep_l40s4_single_gpu_20260705_192654",
+  "candidate_rows": 8,
+  "fps_threshold": 9.5,
+  "selection_rows": 4,
+  "sweep_root": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311",
+  "tokens": [
+    16,
+    32,
+    64,
+    128
+  ]
+}

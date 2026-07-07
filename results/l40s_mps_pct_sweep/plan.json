@@ -1,0 +1,366 @@
+{
+  "jobs": [
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job000",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct5/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 5,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job001",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct5/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 5,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job002",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct5/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 5,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job003",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct5/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 5,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job004",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct10/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 10,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job005",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct10/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 10,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job006",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct10/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 10,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job007",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct10/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 10,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job008",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct15/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 15,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job009",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct15/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 15,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job010",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct15/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 15,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job011",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct15/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 15,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job012",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct25/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 25,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job013",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct25/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 25,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job014",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct25/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 25,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job015",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct25/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 25,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job016",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct30/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 30,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job017",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct30/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 30,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job018",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct30/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 30,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job019",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct30/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 30,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job020",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct40/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 40,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job021",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct40/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 40,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job022",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct40/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 40,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job023",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct40/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 40,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job024",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct50/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 50,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job025",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct50/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 50,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job026",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct50/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 50,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job027",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct50/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 50,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job028",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct60/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 60,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job029",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct60/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 60,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job030",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct60/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 60,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job031",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct60/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 60,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job032",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct70/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 70,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job033",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct70/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 70,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job034",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct70/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 70,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job035",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct70/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 70,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job036",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct80/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 80,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job037",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct80/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 80,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job038",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct80/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 80,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job039",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct80/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 80,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job040",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct90/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 90,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job041",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct90/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 90,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job042",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct90/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 90,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job043",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct90/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 90,
+      "token_length": 128
+    },
+    {
+      "gpu_uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3",
+      "job_id": "job044",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct100/tok16/gpu_c6c3c237_f516_2292_5e58_d4070370dcb3",
+      "percentage": 100,
+      "token_length": 16
+    },
+    {
+      "gpu_uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e",
+      "job_id": "job045",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct100/tok32/gpu_55606f9c_2f65_5976_f579_1e6aac1ce59e",
+      "percentage": 100,
+      "token_length": 32
+    },
+    {
+      "gpu_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226",
+      "job_id": "job046",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct100/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+      "percentage": 100,
+      "token_length": 64
+    },
+    {
+      "gpu_uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2",
+      "job_id": "job047",
+      "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct100/tok128/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "percentage": 100,
+      "token_length": 128
+    }
+  ],
+  "reuse": [
+    {
+      "percentage": 20,
+      "run_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_token_sweep_l40s4_single_gpu_20260705_192654/raw/tok16/gpu_vit_external_mps_tuned/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "status": "reuse_pct20_from_base",
+      "token_length": 16
+    },
+    {
+      "percentage": 20,
+      "run_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_token_sweep_l40s4_single_gpu_20260705_192654/raw/tok32/gpu_vit_external_mps_tuned/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "status": "reuse_pct20_from_base",
+      "token_length": 32
+    },
+    {
+      "percentage": 20,
+      "run_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_token_sweep_l40s4_single_gpu_20260705_192654/raw/tok64/gpu_vit_external_mps_tuned/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "status": "reuse_pct20_from_base",
+      "token_length": 64
+    },
+    {
+      "percentage": 20,
+      "run_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_token_sweep_l40s4_single_gpu_20260705_192654/raw/tok128/gpu_vit_external_mps_tuned/gpu_d08c1264_b491_f06f_84e4_46dac71753a2",
+      "status": "reuse_pct20_from_base",
+      "token_length": 128
+    }
+  ]
+}

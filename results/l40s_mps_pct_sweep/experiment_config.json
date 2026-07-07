@@ -1,0 +1,30 @@
+{
+  "purpose": "ReKV LLaVA-OneVision MPS worker active-thread percentage sweep",
+  "base_root": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_token_sweep_l40s4_single_gpu_20260705_192654",
+  "model_path": "/data/models/llava-onevision-qwen2-7b-ov-hf",
+  "tokens": "16 32 64 128",
+  "percentages": "5 10 15 20 25 30 40 50 60 70 80 90 100",
+  "mps_default_semantics": "default no-cap is reused from base root; CUDA_MPS_ACTIVE_THREAD_PERCENTAGE unset",
+  "fixed_config": {
+    "model": "llava_ov_7b",
+    "condition": "gpu_vit_external_mps_tuned",
+    "context_frames": 82,
+    "sample_fps": 10,
+    "frame_source": "synthetic",
+    "encode_chunk_size": 16,
+    "vit_batch_size": 16,
+    "retrieved_ratio": 0.25,
+    "retrieve_size": 21,
+    "n_local": 4116,
+    "retrieve_chunk_size": 1,
+    "repeats": 15,
+    "warmup": 3,
+    "response_warmup_repeats": 3,
+    "response_warmup_max_new_tokens": 1,
+    "attn_implementation": "sdpa",
+    "force_decode_tokens": true,
+    "require_exact_generated_tokens": true,
+    "evict_main_vision_after_encode": true,
+    "require_main_vision_evicted": true
+  }
+}

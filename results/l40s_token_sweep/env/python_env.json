@@ -1,0 +1,8 @@
+{
+  "cuda_available": true,
+  "cuda_device_count": 6,
+  "numpy": "2.2.6",
+  "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "torch": "2.7.1+cu126",
+  "transformers": "4.45.0.dev0"
+}

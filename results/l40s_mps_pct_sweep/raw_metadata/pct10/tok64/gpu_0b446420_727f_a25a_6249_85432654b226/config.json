@@ -1,0 +1,83 @@
+{
+  "allow_skip_on_load_failure": false,
+  "attn_implementation": "sdpa",
+  "conditions": [
+    "gpu_vit_external_mps_tuned"
+  ],
+  "context_bucket": "long",
+  "context_frames": 82,
+  "created_at": "20260706_111739",
+  "encode_chunk_size": 16,
+  "evict_main_vision_after_encode": true,
+  "external_worker_model_path": "/data/models/llava-onevision-qwen2-7b-ov-hf",
+  "external_worker_model_type": "llava_onevision",
+  "external_worker_python": "/home/hyunwoo/miniconda3/envs/rekv/bin/python",
+  "external_worker_ready_timeout": 600.0,
+  "force_decode_tokens": true,
+  "frame_source": "synthetic",
+  "gpu_info": {
+    "cuda_visible_devices": "GPU-0b446420-727f-a25a-6249-85432654b226",
+    "nvidia_smi_physical_gpus": [
+      {
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 4090",
+        "uuid": "GPU-4449dffa-fabd-401b-2300-9c07e693ebbe"
+      },
+      {
+        "index": "1",
+        "name": "NVIDIA L40S",
+        "uuid": "GPU-c6c3c237-f516-2292-5e58-d4070370dcb3"
+      },
+      {
+        "index": "2",
+        "name": "NVIDIA L40S",
+        "uuid": "GPU-55606f9c-2f65-5976-f579-1e6aac1ce59e"
+      },
+      {
+        "index": "3",
+        "name": "NVIDIA L40S",
+        "uuid": "GPU-0b446420-727f-a25a-6249-85432654b226"
+      },
+      {
+        "index": "4",
+        "name": "NVIDIA GeForce RTX 4090",
+        "uuid": "GPU-bdcc822e-0055-5043-6100-6ba34e44a777"
+      },
+      {
+        "index": "5",
+        "name": "NVIDIA L40S",
+        "uuid": "GPU-d08c1264-b491-f06f-84e4-46dac71753a2"
+      }
+    ],
+    "torch_cuda_available": true,
+    "torch_cuda_device_count": 1,
+    "torch_device_name_0": "NVIDIA L40S",
+    "torch_device_total_memory_bytes": 47697362944,
+    "visible_physical_index": "3",
+    "visible_physical_name": "NVIDIA L40S",
+    "visible_physical_uuid": "GPU-0b446420-727f-a25a-6249-85432654b226"
+  },
+  "gpu_label": "GPU-0b446420-727f-a25a-6249-85432654b226",
+  "gpu_stats_interval": 0.5,
+  "max_new_tokens": 64,
+  "model": "llava_ov_7b",
+  "model_path": "/data/models/llava-onevision-qwen2-7b-ov-hf",
+  "mps_worker_active_thread_percentage": 10,
+  "n_local": 4116,
+  "output_dir": "/home/hyunwoo/ReKV_HW/rekv/outputs/contention/rekv_mps_pct_sweep_l40s4_20260706_111311/raw/pct10/tok64/gpu_0b446420_727f_a25a_6249_85432654b226",
+  "question": "Describe the video briefly.",
+  "repeats": 15,
+  "require_exact_generated_tokens": true,
+  "require_main_vision_evicted": true,
+  "response_warmup_max_new_tokens": 1,
+  "response_warmup_repeats": 3,
+  "retrieve_chunk_size": 1,
+  "retrieve_size": 21,
+  "retrieved_ratio": 0.25,
+  "sample_fps": 10.0,
+  "synthetic_height": 384,
+  "synthetic_width": 384,
+  "video_path": null,
+  "vit_batch_size": 16,
+  "warmup": 3
+}
